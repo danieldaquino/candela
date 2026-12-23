@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+if ! cargo fmt --all -- --check; then
+  echo
+  echo "Commit blocked: code is not formatted."
+  echo "Run 'cargo fmt --all' and retry."
+  exit 1
+fi

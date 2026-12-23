@@ -1,3 +1,4 @@
+#[must_use]
 pub fn version() -> &'static str {
     env!("CARGO_PKG_VERSION")
 }
@@ -8,6 +9,6 @@ mod tests {
 
     #[test]
     fn version_is_not_empty() {
-        assert!(!version().is_empty());
+        assert_ne!(version(), "");
     }
 }
